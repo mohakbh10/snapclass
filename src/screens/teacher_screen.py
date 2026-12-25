@@ -10,6 +10,7 @@ from src.components.subject_card import subject_card
 from src.components.dialog_share_subject import share_subject_dialog
 from src.database.db import (
     check_teacher_exists,
+    create_teacher,
     teacher_login,
     get_teacher_subjects,
     get_attendance_for_teacher,
@@ -360,13 +361,17 @@ def teacher_screen_login():
     footer_dashboard()
 
 def register_teacher(teacher_username, teacher_name, teacher_pass, teacher_pass_confirm):
+    teacher_username = teacher_username.strip()
+    teacher_name = teacher_name.strip()
     if not teacher_username or not teacher_pass or not teacher_name:
         return False, "Please fill all the fields"
-    if check_teacher_exists(teacher_username):
-        return False, "Username already taken, please choose another one"
+    if len(teacher_pass.encode("utf-8")) > 72:
+        return False, "Password must be 72 UTF-8 bytes or fewer. Please choose a shorter password."
     if teacher_pass != teacher_pass_confirm:
         return False, "Passwords do not match"
     try:
+        if check_teacher_exists(teacher_username):
+            return False, "Username already taken, please choose another one"
         create_teacher(teacher_username, teacher_pass, teacher_name)
         return True, "Teacher registered successfully, please login now"
     except Exception:
