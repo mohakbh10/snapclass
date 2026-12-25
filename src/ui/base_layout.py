@@ -21,32 +21,10 @@ def style_background_home():
 def style_background_dashboard():
     st.markdown("""
     <style>
-        .stApp {
-            background: #E0E3FF !important;
-            color-scheme: light;
-            color: #263243 !important;
-        }
 
-        /* The dashboard uses a light canvas, so keep headings readable in dark OS themes. */
-        .stApp h1,
-        .stApp h2,
-        .stApp h3,
-        .stApp h4,
-        .stApp h5,
-        .stApp h6 {
-            color: #263243 !important;
-        }
-
-        .stApp [data-testid="stMarkdownContainer"] p,
-        .stApp [data-testid="stCaptionContainer"],
-        .stApp [data-testid="stWidgetLabel"] {
-            color: #475569 !important;
-        }
-
-        /* Preserve the blue brand wordmark rendered as custom markdown. */
-        .stApp [data-testid="stMarkdownContainer"] h2 {
-            color: #5865F2 !important;
-        }
+        .stApp{
+                background: #E0E3FF !important;
+                }
     </style>
                 """
 
