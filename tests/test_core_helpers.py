@@ -6,6 +6,7 @@ import numpy as np
 import pandas as pd
 
 from src.components.dialog_share_subject import build_join_url
+from src.components.subject_card import subject_card
 from src.components.dialog_voice_attendance import (
     _apply_analysis_result,
     _build_manual_attendance_logs,
@@ -29,6 +30,16 @@ class JoinUrlTests(unittest.TestCase):
         self.assertEqual(parsed.netloc, "snapclass-bymohak.streamlit.app")
         self.assertEqual(parsed.path, "/")
         self.assertEqual(parse_qs(parsed.query), {"join-code": ["CS 101/&A"]})
+
+    def test_subject_card_escapes_teacher_supplied_html(self):
+        with patch('src.components.subject_card.st.markdown') as render:
+            subject_card('<script>alert(1)</script>', 'CS&101', '<b>A</b>')
+
+        rendered_html = render.call_args.args[0]
+        self.assertNotIn('<script>', rendered_html)
+        self.assertIn('&lt;script&gt;', rendered_html)
+        self.assertIn('CS&amp;101', rendered_html)
+        self.assertIn('&lt;b&gt;A&lt;/b&gt;', rendered_html)
 
 
 class SpeakerMatchingTests(unittest.TestCase):

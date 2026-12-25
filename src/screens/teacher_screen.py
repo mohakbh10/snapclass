@@ -252,6 +252,7 @@ def teacher_tab_attendance_records():
     records = get_attendance_for_teacher(teacher_id)
 
     if not records:
+        st.info('No attendance sessions have been recorded yet.')
         return
     
     data = []

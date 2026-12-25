@@ -6,6 +6,8 @@ ATTENDANCE_STATE_KEYS = (
     "photo_tab",
     "dialog_cam_last_bytes",
     "dialog_upload_last_names",
+    "dialog_cam",
+    "dialog_upload",
 )
 
 USER_STATE_KEYS = (
@@ -19,16 +21,20 @@ USER_STATE_KEYS = (
 
 
 def clear_voice_attendance_state(session_state):
-    session_state.pop("voice_attendance_results", None)
-    session_state.pop("voice_attendance_no_match_review", None)
+    # Streamlit's session-state proxy supports mapping deletion but not dict.pop.
+    for key in ("voice_attendance_results", "voice_attendance_no_match_review"):
+        if key in session_state:
+            del session_state[key]
 
 
 def clear_attendance_state(session_state):
     for key in ATTENDANCE_STATE_KEYS:
-        session_state.pop(key, None)
+        if key in session_state:
+            del session_state[key]
 
 
 def clear_user_state(session_state):
     for key in USER_STATE_KEYS:
-        session_state.pop(key, None)
+        if key in session_state:
+            del session_state[key]
     clear_attendance_state(session_state)
