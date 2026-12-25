@@ -12,7 +12,8 @@ def subject_card(name, code, section, stats=None, footer_callback=None):
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
         """
         for icon, label, value in stats:
-            html+= f'<div style="background: #EB459E10; padding:5px 12px; border-radius:12px; font-size:0.9rem">{icon} <b>{value}</b> {label} </div>'
+            # Explicit dark text and a solid tint stay legible with OS dark mode enabled.
+            html+= f'<div style="background: #FCE7F3; color: #334155; padding:5px 12px; border-radius:12px; font-size:0.9rem">{icon} <b>{value}</b> {label} </div>'
         
         html+= "</div>"
 
