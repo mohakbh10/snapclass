@@ -14,8 +14,6 @@ def home_screen():
     with col1:
         st.header("I'm Student")
         st.image("https://i.ibb.co/844D9Lrt/mascot-student.png", width=120)
-        # Clarify each portal's purpose before a user chooses a role.
-        st.caption("Sign in with your face or create a student profile to join classes and review attendance.")
 
         if st.button('Student Portal', type='primary', icon=":material/arrow_outward:", icon_position="right"):
             st.session_state['login_type'] = 'student'
@@ -24,7 +22,6 @@ def home_screen():
     with col2:
         st.header("I'm Teacher")
         st.image("https://i.ibb.co/CsmQQV6X/mascot-prof.png", width=145)
-        st.caption("Create classes, share enrollment links, and review attendance before saving.")
 
         if st.button('Teacher Portal', type='primary', icon=":material/arrow_outward:", icon_position="right"):
             st.session_state['login_type'] = 'teacher'

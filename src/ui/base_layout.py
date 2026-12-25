@@ -3,32 +3,15 @@ import streamlit as st
 def style_background_home():
     st.markdown("""
     <style>
-        .stApp {
-            background: #5865F2 !important;
-        }
-
-        /* Keep the two portal choices card-like without affecting nested columns elsewhere. */
-        .stApp [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
-            background: #E0E3FF !important;
-            padding: clamp(1.25rem, 4vw, 2.5rem) !important;
-            border-radius: 1.5rem !important;
-            border: 1px solid rgba(35, 43, 43, 0.12);
-        }
-
-        /* Portal cards are light even when the browser prefers a dark theme. */
-        .stApp [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] h1,
-        .stApp [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] h2,
-        .stApp [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] h3,
-        .stApp [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] p {
-            color: #263243 !important;
-        }
-
-        @media (max-width: 640px) {
-            .block-container {
-                padding-left: 1rem !important;
-                padding-right: 1rem !important;
+        
+        .stApp{
+                background: #5865F2 !important;
+                }
+        .stApp div[data-testid="stColumn"]{
+                background-color:#E0E3FF !important;
+                padding:2.5rem !important;
+                border-radius: 5rem !important;
             }
-        }
     </style>
                 """
 
@@ -59,8 +42,7 @@ def style_base_layout():
             }
                 
             .block-container {
-                max-width: 1100px;
-                padding: 1rem 1.5rem 2rem !important;
+                padding-top: 0.5rem !important;
             }
                 
             h1{
@@ -86,7 +68,7 @@ def style_base_layout():
                 color: white !important;
                 padding: 10px 20px !important;
                 border: none !important;
-                transition: background-color 0.2s ease, box-shadow 0.2s ease !important;
+                transition: transform 0.25s ease-in-out !important;
                 }
             button[kind="secondary"]{
                 border-radius: 1.5rem !important;
@@ -94,7 +76,7 @@ def style_base_layout():
                 color: white !important;
                 padding: 10px 20px !important;
                 border: none !important;
-                transition: background-color 0.2s ease, box-shadow 0.2s ease !important;
+                transition: transform 0.25s ease-in-out !important;
                 }
             button[kind="tertiary"]{
                 border-radius: 1.5rem !important;
@@ -102,11 +84,10 @@ def style_base_layout():
                 color: white !important;
                 padding: 10px 20px !important;
                 border: none !important;
-                transition: background-color 0.2s ease, box-shadow 0.2s ease !important;
+                transition: transform 0.25s ease-in-out !important;
                 }
-            /* Use shadow for feedback so hover does not resize buttons or move nearby content. */
             button:hover{
-                box-shadow: 0 4px 12px rgba(35, 43, 43, 0.18) !important;
+                transform: scale(1.05) !important;
                 }
     </style>
                 """

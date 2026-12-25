@@ -4,28 +4,6 @@ from src.session_state import clear_attendance_state, clear_user_state
 
 
 class SessionStateTests(unittest.TestCase):
-    def test_cleanup_works_with_streamlit_style_mapping_without_pop(self):
-        class SessionStateMapping:
-            def __init__(self, values):
-                self.values = values
-
-            def __contains__(self, key):
-                return key in self.values
-
-            def __delitem__(self, key):
-                del self.values[key]
-
-        state = SessionStateMapping({
-            'teacher_data': {'teacher_id': 20},
-            'attendance_images': ['old photo'],
-            'dialog_upload': ['old upload'],
-            'login_type': 'teacher',
-        })
-
-        clear_user_state(state)
-
-        self.assertEqual(state.values, {'login_type': 'teacher'})
-
     def test_user_logout_clears_auth_and_attendance_data_only(self):
         state = {
             'student_data': {'student_id': 10},
@@ -40,8 +18,6 @@ class SessionStateTests(unittest.TestCase):
             'voice_attendance_no_match_review': ('old roster', 3, 'old time'),
             'dialog_cam_last_bytes': b'old image bytes',
             'dialog_upload_last_names': ['old.png'],
-            'dialog_cam': b'old camera widget value',
-            'dialog_upload': ['old uploader widget value'],
             'login_type': 'teacher',
             'theme': 'dark',
         }

@@ -16,9 +16,7 @@ def build_join_url(subject_code, app_url=APP_URL):
 def share_subject_dialog(subject_name, subject_code):
     join_url = build_join_url(subject_code)
 
-    st.header("Share this class")
-    # Show the selected class name so the teacher can verify the link context.
-    st.caption(f"Students can enroll in {subject_name} with the link or QR code below.")
+    st.header ("Scan to Join")
 
     qr = segno.make(join_url)
 
@@ -28,10 +26,10 @@ def share_subject_dialog(subject_name, subject_code):
 
     col1,col2 = st.columns(2)
     with col1:
-        st.markdown ("### Copy link")
+        st.markdown ("###Copy Link")
         st.code(join_url, language="text")
         st.code(subject_code, language="text")
-        st.info('Share this link by email or message. Students can open it to join the class.')
+        st.info('Copy this link to share on Whatsapp or Email')
     with col2:
-        st.markdown ("### Scan to join")
-        st.image(out.getvalue(), caption='QR code for class enrollment')
+        st.markdown ("###Scan to Join")
+        st.image(out.getvalue(), caption='QRCODE for class joining')

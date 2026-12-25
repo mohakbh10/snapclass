@@ -62,35 +62,32 @@ def student_dashboard():
             stats_map[sid]['attended'] += 1
 
 
-    if not subjects:
-        st.info('You are not enrolled in any subjects yet. Use “Enroll in Subject” to join a class.')
-    else:
-        cols = st.columns(2)
-        for i, sub_node in enumerate(subjects):
-            sub = sub_node['subjects']
-            sid = sub['subject_id']
+    cols = st.columns(2)
+    for i, sub_node in enumerate(subjects):
+        sub = sub_node['subjects']
+        sid = sub['subject_id']
 
 
-            stats = stats_map.get(sid,{"total":0, "attended": 0} )
-            def unenroll_button():
-                # Each card renders the same label, so key the action to its subject.
+        stats = stats_map.get(sid,{"total":0, "attended": 0} )
+        def unenroll_button():
+                # Every subject card uses the same label, so give each button a stable unique key.
                 if st.button("Unenroll from this course", type='tertiary', width='stretch', icon=':material/delete_forever:', key=f'unenroll_{sid}'):
                     unenroll_student_to_subject(student_id, sid)
                     st.toast(f'Unenrolled from {sub['name']} successfully!')
                     st.rerun()
 
-            with cols[i % 2]:
+        with cols[i % 2]:
 
-                subject_card(
-                    name = sub['name'],
-                    code =sub['subject_code'],
-                    section = sub['section'],
-                    stats = [
-                        ('📅', 'Total', stats['total']),
-                        ('✅', 'Attended', stats['attended']),
-                    ],
-                    footer_callback=unenroll_button
-                )
+            subject_card(
+                name = sub['name'],
+                code =sub['subject_code'],
+                section = sub['section'],
+                stats = [
+                    ('📅', 'Total', stats['total']),
+                    ('✅', 'Attended', stats['attended']),
+                ],
+                footer_callback=unenroll_button
+            )
 
     footer_dashboard()
 
